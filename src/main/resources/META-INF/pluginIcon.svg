@@ -1,28 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="" xmlns:bx="https://boxy-svg.com">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
     <defs>
-        <linearGradient id="gradient-1" bx:pinned="true">
-            <stop offset="0.49" style="stop-color: rgb(47, 47, 47);"></stop>
-            <stop offset="0.51" style="stop-color: rgb(251, 251, 251);"></stop>
+        <linearGradient id="gradient-1">
+            <stop offset="0.49" style="stop-color: rgb(47, 47, 47);"/>
+            <stop offset="0.51" style="stop-color: rgb(251, 251, 251);"/>
         </linearGradient>
-        <linearGradient id="gradient-1-0" href="#gradient-1" gradientUnits="userSpaceOnUse" x1="218.225" y1="131.67" x2="218.225" y2="283.198" gradientTransform="matrix(1, 0, 0, 1, -0.000153, -0.00014)"></linearGradient>
-        <linearGradient id="gradient-0" bx:pinned="true">
-            <stop offset="0" style="stop-color: rgb(43, 48, 58);"></stop>
-            <stop offset="0.579" style="stop-color: rgb(139, 107, 46);"></stop>
-            <stop offset="1" style="stop-color: rgb(217, 199, 6);"></stop>
+        <linearGradient id="gradient-1-0" href="#gradient-1" gradientUnits="userSpaceOnUse" x1="218.225" y1="131.67" x2="218.225" y2="283.198" gradientTransform="matrix(1, 0, 0, 1, -0.000153, -0.00014)"/>
+        <linearGradient id="gradient-0">
+            <stop offset="0" style="stop-color: rgb(43, 48, 58);"/>
+            <stop offset="0.579" style="stop-color: rgb(139, 107, 46);"/>
+            <stop offset="1" style="stop-color: rgb(217, 199, 6);"/>
         </linearGradient>
-        <linearGradient id="gradient-0-0" href="#gradient-0" gradientUnits="userSpaceOnUse" x1="256" y1="281.879" x2="256" y2="322.028" gradientTransform="matrix(-0.002743, -0.999996, 3.913918, -0.010737, -925.982643, 562.489451)"></linearGradient>
-        <linearGradient id="gradient-2" bx:pinned="true">
-            <stop offset="0" style="stop-color: rgb(0, 229, 255);"></stop>
-            <stop offset="0.258" style="stop-color: rgb(0, 255, 163);"></stop>
-            <stop offset="0.589" style="stop-color: rgb(255, 209, 102);"></stop>
-            <stop offset="0.834" style="stop-color: rgb(255, 94, 126);"></stop>
-            <stop offset="1" style="stop-color: rgb(138, 43, 226);"></stop>
+        <linearGradient id="gradient-0-0" href="#gradient-0" gradientUnits="userSpaceOnUse" x1="256" y1="281.879" x2="256" y2="322.028" gradientTransform="matrix(-0.002743, -0.999996, 3.913918, -0.010737, -925.982643, 562.489451)"/>
+        <linearGradient id="gradient-2">
+            <stop offset="0" style="stop-color: rgb(0, 229, 255);"/>
+            <stop offset="0.258" style="stop-color: rgb(0, 255, 163);"/>
+            <stop offset="0.589" style="stop-color: rgb(255, 209, 102);"/>
+            <stop offset="0.834" style="stop-color: rgb(255, 94, 126);"/>
+            <stop offset="1" style="stop-color: rgb(138, 43, 226);"/>
         </linearGradient>
-        <linearGradient gradientUnits="userSpaceOnUse" x1="218.225" y1="131.67" x2="218.225" y2="283.198" id="gradient-2-1" href="#gradient-2"></linearGradient>
-        <bx:export>
-            <bx:file format="svg" path="Prismatic Logo.svg" width="32" height="32" normalization="{&quot;removeBoxySVGMetadata&quot;:true,&quot;removeForeignMetadata&quot;:true,&quot;removeAnimations&quot;:true}"></bx:file>
-        </bx:export>
+        <linearGradient gradientUnits="userSpaceOnUse" x1="218.225" y1="131.67" x2="218.225" y2="283.198" id="gradient-2-1" href="#gradient-2"/>
     </defs>
-    <ellipse style="fill: url(#gradient-1-0); transform-box: fill-box; transform-origin: 50% 50%; stroke-width: 1.5px; stroke: url(#gradient-2-1);" cx="218.225" cy="207.434" rx="75.764" ry="75.764" transform="matrix(0, 1, -1, 0, 37.774971, -0.000057)"></ellipse>
+    <ellipse style="fill: url(#gradient-1-0); transform-box: fill-box; transform-origin: 50% 50%; stroke-width: 1.5px; stroke: url(#gradient-2-1);" cx="218.225" cy="207.434" rx="75.764" ry="75.764" transform="matrix(0, 1, -1, 0, 37.774971, -0.000057)"/>
     <text style="fill: url(#gradient-0-0); font-family: Arial, sans-serif; font-size: 35.9px; font-weight: 700; white-space: pre;" x="175.187" y="314.257">Prismatic</text>
 </svg>

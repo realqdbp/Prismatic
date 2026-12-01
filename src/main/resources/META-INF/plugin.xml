@@ -1,21 +1,13 @@
-<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
     <id>codes.qdbp.Prismatic</id>
-
-    <!-- Public plugin name should be written in Title Case.
-     Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
     <name>Prismatic</name>
+    <vendor url="https://qdbp.codes">qdbp</vendor>
 
-    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
-    <vendor url="https://www.yourcompany.com">YourCompany</vendor>
-
-    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
-         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
-    <description><![CDATA[
-        Enter short description for your plugin here.<br>
-        <em>most HTML tags may be used</em>
-        ]]></description>
+    <description>
+        <![CDATA[
+        Set a Time-Zone for your Dark and Light Themes to be displayed at.
+        ]]>
+    </description>
 
     <applicationListeners>
         <listener class="codes.qdbp.prismatic.PluginManager" topic="com.intellij.ide.AppLifecycleListener"/>
@@ -28,8 +20,7 @@
             instance="codes.qdbp.prismatic.settings.SettingsConfigurable"
             displayName="Prismatic"
             id="codes.qdbp.prismatic.settings.SettingsConfigurable"
-            parentId="appearance"/>
-
+            parentId="appearance"
+        />
     </extensions>
-
 </idea-plugin>

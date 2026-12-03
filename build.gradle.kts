@@ -14,3 +14,11 @@ dependencies {
         testFramework(TestFrameworkType.Platform)
     }
 }
+
+intellijPlatform {
+    signing {
+        privateKey = providers.environmentVariable("INTELLIJ_PRISMATIC_PRIVATE_KEY")
+        password = providers.environmentVariable("INTELLIJ_PRISMATIC_PRIVATE_KEY_PASSWORD")
+        certificateChain = providers.environmentVariable("INTELLIJ_PRISMATIC_CERTIFICATE_CHAIN")
+    }
+}

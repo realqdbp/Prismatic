@@ -30,14 +30,14 @@ internal class SettingsConfigurable : BoundConfigurable("Prismatic") {
                     label("Light:")
                     comboBox(themes)
                         .bindItem(
-                            getter = { themeByNameOrDefault(settings.lightTheme).name },
+                            getter = { themeByNameOrDefault(settings.lightTheme)?.name },
                             setter = { settings.lightTheme = it ?: "" }
                         )
 
                     label("Dark:")
                     comboBox(themes)
                         .bindItem(
-                            getter = { themeByNameOrDefault(settings.darkTheme).name },
+                            getter = { themeByNameOrDefault(settings.darkTheme)?.name },
                             setter = { settings.darkTheme = it ?: "" }
                         )
                 }

@@ -23,16 +23,17 @@ internal const val DEFAULT_TIME_FOR_DARK_THEME_END = "06:00"
 
 internal object PluginManager : AppLifecycleListener {
 
-    lateinit var lafManager: LafManager
-    lateinit var themeUpdateScheduler: ThemeUpdateScheduler
-    lateinit var settings: Settings
+    val lafManager: LafManager
+        get() = LafManager.getInstance()
+
+    val themeUpdateScheduler: ThemeUpdateScheduler
+        get() = service<ThemeUpdateScheduler>()
+
+    val settings: Settings
+        get() = Settings.getInstance()
 
     override fun appFrameCreated(commandLineArgs: List<String?>) {
         ApplicationManager.getApplication().invokeLater {
-            lafManager = LafManager.getInstance()
-            themeUpdateScheduler = service<ThemeUpdateScheduler>()
-            settings = Settings.getInstance()
-
             updateThemeByTime()
             themeUpdateScheduler.scheduleThemeUpdate()
         }
@@ -41,12 +42,12 @@ internal object PluginManager : AppLifecycleListener {
     internal fun updateThemeByTime() {
         val targetTheme = if (LocalTime.now().isInDarkThemeTime()) settings.darkTheme else settings.lightTheme
 
-        val theme = themeByNameOrDefault(targetTheme)
+        val theme = themeByNameOrDefault(targetTheme) ?: return
         QuickChangeLookAndFeel.switchLafAndUpdateUI(lafManager, theme, false)
     }
 
-    internal fun themeByNameOrDefault(name: String): UIThemeLookAndFeelInfo {
-        return lafManager.installedThemes.firstOrNull { it.name == name } ?: lafManager.installedThemes.first()
+    internal fun themeByNameOrDefault(name: String): UIThemeLookAndFeelInfo? {
+        return lafManager.installedThemes.firstOrNull { it.name == name } ?: lafManager.defaultDarkLaf
     }
 
     private fun LocalTime.isInDarkThemeTime(): Boolean {

@@ -3,6 +3,7 @@
     <name>Prismatic</name>
     <vendor url="https://qdbp.codes">qdbp</vendor>
 
+    <depends>com.intellij.modules.platform</depends>
     <description>
         <![CDATA[
         Set a Time-Zone for your Dark and Light Themes to be displayed at.

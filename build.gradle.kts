@@ -19,13 +19,13 @@ dependencies {
 
 intellijPlatform {
     signing {
-        privateKey = providers.environmentVariable("INTELLIJ_PRISMATIC_PRIVATE_KEY")
+        privateKey = providers.fileContents { file(providers.environmentVariable("INTELLIJ_PRISMATIC_PRIVATE_KEY")) }.asText
         password = providers.environmentVariable("INTELLIJ_PRISMATIC_PRIVATE_KEY_PASSWORD")
-        certificateChain = providers.environmentVariable("INTELLIJ_PRISMATIC_CERTIFICATE_CHAIN")
+        certificateChain = providers.fileContents { file(providers.environmentVariable("INTELLIJ_PRISMATIC_CERTIFICATE_CHAIN")) }.asText
     }
 
     publishing {
-
+        token = providers.environmentVariable("INTELLIJ_PUBLISH_TOKEN")
     }
 
     pluginConfiguration {

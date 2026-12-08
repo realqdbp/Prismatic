@@ -2,12 +2,13 @@ package codes.qdbp.prismatic.settings
 
 import codes.qdbp.prismatic.DEFAULT_TIME_FOR_DARK_THEME_END
 import codes.qdbp.prismatic.DEFAULT_TIME_FOR_DARK_THEME_START
+import codes.qdbp.prismatic.asTimeString
+import codes.qdbp.prismatic.toLocalTime
 import com.intellij.openapi.components.*
 import com.intellij.util.xmlb.annotations.Property
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.LocalTime
-import kotlin.text.split
+
 
 @Service
 @State(name = "Settings", storages = [Storage("PrismaticSettings.xml")])
@@ -56,20 +57,3 @@ internal data class SettingsState(
     @JvmField @Property val lightTheme: String = "",
     @JvmField @Property val darkTheme: String = "",
 )
-
-
-private fun String.asTimeString(): String {
-    return try {
-        val parts = this.split(":")
-        String.format("%02d:%02d", parts[0].toIntOrZero(), parts[1].toIntOrZero())
-    } catch (_: Exception) { "00:00" }
-}
-
-private fun String.toLocalTime(): LocalTime {
-    return try {
-        val parts = this.split(":")
-        LocalTime.of(parts[0].toIntOrZero(), parts[1].toIntOrZero())
-    } catch (_: Exception) { LocalTime.of(0, 0) }
-}
-
-private fun String.toIntOrZero() = this.toIntOrNull() ?: 0

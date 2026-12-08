@@ -47,16 +47,6 @@ internal object PluginManager : AppLifecycleListener {
         return lafManager.installedThemes.firstOrNull { it.name == name } ?: lafManager.defaultDarkLaf
     }
 
-    private fun LocalDateTime.isInDarkThemeTime(): Boolean {
-        // isAfter/isBefore are not inclusive, therefore pad start/end times with 1 minute
-        val darkStart = settings.darkStartAsLocalDateTime().minusMinutes(1)
-        val darkEnd = settings.darkEndAsLocalDateTime().plusMinutes(1)
-
-        return this.isBetween(darkStart, darkEnd) || this.isBetween(darkStart.minusDays(1), darkEnd.minusDays(1))
-    }
-
-    private fun LocalDateTime.isBetween(start: LocalDateTime, end: LocalDateTime) = this.isAfter(start) && this.isBefore(end)
-
     @Service
     internal class ThemeUpdateScheduler(private val coroutineScope: CoroutineScope) {
         private var job: Job? = null

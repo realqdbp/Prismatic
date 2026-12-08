@@ -8,6 +8,7 @@ plugins {
 
 dependencies {
     testImplementation(libs.junit)
+    testImplementation(libs.mockk)
 
     intellijPlatform {
         intellijIdea("2026.2.4")

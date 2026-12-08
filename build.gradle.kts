@@ -1,3 +1,4 @@
+import org.jetbrains.changelog.Changelog
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins {
@@ -22,4 +23,25 @@ intellijPlatform {
         password = providers.environmentVariable("INTELLIJ_PRISMATIC_PRIVATE_KEY_PASSWORD")
         certificateChain = providers.environmentVariable("INTELLIJ_PRISMATIC_CERTIFICATE_CHAIN")
     }
+
+    publishing {
+
+    }
+
+    pluginConfiguration {
+        changeNotes = provider {
+            changelog.renderItem(
+                changelog.getOrNull(project.version.toString()) ?: changelog.getUnreleased(),
+                Changelog.OutputType.HTML
+            )
+        }
+    }
+}
+
+changelog {
+    version = project.version.toString()
+    path = file("CHANGELOG.md").path
+    groups = listOf("Added", "Changed", "Removed", "Fixed")
+    repositoryUrl = "https://github.com/realqdbp/Prismatic"
+    itemPrefix = "-"
 }

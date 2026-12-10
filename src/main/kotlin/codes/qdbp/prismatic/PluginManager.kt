@@ -11,8 +11,6 @@ import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
 import kotlinx.coroutines.*
 import java.time.LocalDateTime
-import java.time.temporal.ChronoUnit.SECONDS
-import kotlin.time.Duration.Companion.seconds
 
 
 internal const val DEFAULT_TIME_FOR_DARK_THEME_START = "18:00"
@@ -54,23 +52,12 @@ internal object PluginManager : AppLifecycleListener {
         fun scheduleThemeUpdate() {
             job?.cancel()
 
-            val darkStart = settings.darkStartAsLocalDateTime()
-            val darkEnd = settings.darkEndAsLocalDateTime()
-
-            // Because the DarkTheme times are inclusive, the theme switch needs to take that into account
-            // When calculating the time for the next theme switch, we need to take the inclusiveness into account.
-            // If we are coming into the darkTheme zone, we need to have inclusiveness
-            // If we are currently in the darkTheme zone, and the next switch happens to be to lightTheme, we don't have inclusiveness
-            // Therefore, the switch happens either exactly at the time, or with one minute of delay
-            val now = LocalDateTime.now()
-            val timeUntilThemeChange = maxOf(
-                SECONDS.between(now, darkStart),
-                SECONDS.between(now, darkEnd.plusSeconds(61))
-            )
-
             job = coroutineScope.launch {
-                delay(timeUntilThemeChange.seconds)
-                withContext(Dispatchers.EDT) { updateThemeByTime() }
+                delay(secondsUntilThemeChange())
+                withContext(Dispatchers.EDT) {
+                    updateThemeByTime()
+                    // TODO scheduleThemeUpdate()
+                }
             }
         }
     }

@@ -47,6 +47,8 @@ fun secondsUntilThemeChange(): Duration {
     val untilStart = SECONDS.between(now, darkStart) // inclusive
     val untilEnd = SECONDS.between(now, darkEnd.plusMinutes(1)) // full min inclusive
 
+    println("Current Time: ${LocalDateTime.now()} | Start: $darkStart | End: $darkEnd")
+    println("UNTIL START: $untilStart | UNTIL END: $untilEnd")
     return if (untilStart <= 0 && untilEnd <= 0) SECONDS.between(now, darkStart.plusDays(1)).seconds
     else if (untilStart <= 0) untilEnd.seconds
     else untilStart.seconds

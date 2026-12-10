@@ -3,11 +3,12 @@
 ## [Unreleased]
 
 ### Added
-- Tests for Time Calculations
-- Tests for Theme-Update-Schedule Calculations
+
+### Changed
+
+### Removed
 
 ### Fixed
-- Calculations for when a Theme should be applied and when it should be automatically updated
 
 ## [1.0.2] - 2026-12-08
 

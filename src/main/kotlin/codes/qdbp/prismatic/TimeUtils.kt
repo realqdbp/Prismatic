@@ -8,14 +8,14 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 fun LocalDateTime.isInDarkThemeTime(): Boolean {
-    // isAfter/isBefore are not inclusive, therefore pad start/end times with 1 minute
-    val darkStart = settings.darkStartAsLocalDateTime().minusMinutes(1)
-    val darkEnd = settings.darkEndAsLocalDateTime().plusMinutes(1)
+    val darkStart = settings.darkStartAsLocalDateTime()
+    val darkEnd = settings.darkEndAsLocalDateTime().plusSeconds(59)
 
-    return this.isBetween(darkStart, darkEnd) || this.isBetween(darkStart.minusDays(1), darkEnd.minusDays(1))
+    return this.isBetweenInclusive(darkStart, darkEnd) || this.isBetweenInclusive(darkStart.minusDays(1), darkEnd.minusDays(1))
 }
 
-private fun LocalDateTime.isBetween(start: LocalDateTime, end: LocalDateTime) = this.isAfter(start) && this.isBefore(end)
+private fun LocalDateTime.isBetweenInclusive(start: LocalDateTime, end: LocalDateTime) =
+    this.isAfter(start.minusSeconds(1)) && this.isBefore(end.plusSeconds(1))
 
 fun String.asTimeString(): String {
     return try {
@@ -45,8 +45,10 @@ fun secondsUntilThemeChange(): Duration {
     val now = LocalDateTime.now()
 
     val untilStart = SECONDS.between(now, darkStart) // inclusive
-    val untilEnd = SECONDS.between(now, darkEnd.plusSeconds(60)) // full min inclusive
+    val untilEnd = SECONDS.between(now, darkEnd.plusMinutes(1)) // full min inclusive
 
+    println("Current Time: ${LocalDateTime.now()} | Start: $darkStart | End: $darkEnd")
+    println("UNTIL START: $untilStart | UNTIL END: $untilEnd")
     return if (untilStart <= 0 && untilEnd <= 0) SECONDS.between(now, darkStart.plusDays(1)).seconds
     else if (untilStart <= 0) untilEnd.seconds
     else untilStart.seconds

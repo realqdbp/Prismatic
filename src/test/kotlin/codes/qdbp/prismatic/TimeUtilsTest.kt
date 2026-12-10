@@ -46,6 +46,24 @@ class TimeUtilsTest {
     }
 
     @Test
+    fun `isInDarkThemeTime - time exactly before DarkThemeTime returns false`() {
+
+        // GIVEN
+        val darkStart = LocalDateTime.of(date, hour(10))
+        val darkEnd = LocalDateTime.of(date, hour(20))
+        val now = LocalDateTime.of(date, LocalTime.of(9, 59, 59))
+
+        // WHEN
+        every { settings.darkStartAsLocalDateTime() } returns darkStart
+        every { settings.darkEndAsLocalDateTime() } returns darkEnd
+
+        val isInDarkTime = now.isInDarkThemeTime()
+
+        // THEN
+        assertFalse(isInDarkTime)
+    }
+
+    @Test
     fun `isInDarkThemeTime - time in DarkThemeTime returns true`() {
 
         // GIVEN
@@ -106,6 +124,24 @@ class TimeUtilsTest {
         val darkStart = LocalDateTime.of(date, hour(10))
         val darkEnd = LocalDateTime.of(date, hour(20))
         val now = LocalDateTime.of(date, hour(20))
+
+        // WHEN
+        every { settings.darkStartAsLocalDateTime() } returns darkStart
+        every { settings.darkEndAsLocalDateTime() } returns darkEnd
+
+        val isInDarkTime = now.isInDarkThemeTime()
+
+        // THEN
+        assertTrue(isInDarkTime)
+    }
+
+    @Test
+    fun `isInDarkThemeTime - time on exact end DarkThemeTime returns true`() {
+
+        // GIVEN
+        val darkStart = LocalDateTime.of(date, hour(10))
+        val darkEnd = LocalDateTime.of(date, hour(20))
+        val now = LocalDateTime.of(date, LocalTime.of(20, 0, 59))
 
         // WHEN
         every { settings.darkStartAsLocalDateTime() } returns darkStart

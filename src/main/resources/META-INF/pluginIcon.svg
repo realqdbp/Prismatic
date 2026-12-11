@@ -20,6 +20,8 @@
     </linearGradient>
     <linearGradient gradientUnits="userSpaceOnUse" x1="17.0488" y1="10.2867" x2="17.0488" y2="22.1248" id="gradient-2-1" href="#gradient-2"/>
 </defs>
-<ellipse style="fill: url(#gradient-1-0); transform-box: fill-box; transform-origin: 50% 50%; stroke-width: 0.1172px; stroke: url(#gradient-2-1);" cx="17.0488" cy="16.2058" rx="5.9191" ry="5.9191" transform="matrix(0, 1, -1, 0, 2.95117, -0.000004)"/>
-<text style="fill: url(#gradient-0-0); font-family: Arial, sans-serif; font-size: 2.8047px; font-weight: 700; white-space: pre;" x="13.6865" y="24.5513">Prismatic</text>
+    <g transform="translate(20, 26.5) scale(2.5) translate(-20, -20)">
+        <ellipse style="fill: url(#gradient-1-0); transform-box: fill-box; transform-origin: 50% 50%; stroke-width: 0.1172px; stroke: url(#gradient-2-1);" cx="17.0488" cy="16.2058" rx="5.9191" ry="5.9191" transform="matrix(0, 1, -1, 0, 2.95117, -0.000004)"/>
+        <text style="fill: url(#gradient-0-0); font-family: Arial, sans-serif; font-size: 2.8047px; font-weight: 700; white-space: pre;" x="13.6865" y="24.5513">Prismatic</text>
+    </g>
 </svg>

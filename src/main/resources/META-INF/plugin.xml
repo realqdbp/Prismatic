@@ -6,7 +6,11 @@
     <depends>com.intellij.modules.platform</depends>
     <description>
         <![CDATA[
-        Set a Time-Zone for your Dark and Light Themes to be displayed at.
+        Allows you to switch between Themes.
+        - Switches between your configured Themes automatically by your configured time.
+
+        - (Coming Soon: Force Stop switching and toggle between the themes any time via shortcuts or buttons)
+        - (Coming Soon: Icon Set Switching. Because some themes come with icon sets, that won't work quite as expected when just switching the theme, icon sets will be able to be configured as well)
         ]]>
     </description>
 

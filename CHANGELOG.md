@@ -6,8 +6,12 @@
 - Tests for Time Calculations
 - Tests for Theme-Update-Schedule Calculations
 
+### Changed
+- Plugin Description
+
 ### Fixed
 - Calculations for when a Theme should be applied and when it should be automatically updated
+- Plugin Logo Size
 
 ## [1.0.2] - 2026-12-08
 

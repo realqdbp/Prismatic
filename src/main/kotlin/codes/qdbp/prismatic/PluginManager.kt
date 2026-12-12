@@ -10,6 +10,7 @@ import com.intellij.openapi.application.EDT
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
 import kotlinx.coroutines.*
+import java.time.Clock
 import java.time.LocalDateTime
 
 
@@ -18,13 +19,15 @@ internal const val DEFAULT_TIME_FOR_DARK_THEME_END = "06:00"
 
 internal object PluginManager : AppLifecycleListener {
 
-    val lafManager: LafManager
+    internal val CLOCK = Clock.systemDefaultZone()
+
+    internal val lafManager: LafManager
         get() = LafManager.getInstance()
 
-    val themeUpdateScheduler: ThemeUpdateScheduler
+    internal val themeUpdateScheduler: ThemeUpdateScheduler
         get() = service<ThemeUpdateScheduler>()
 
-    val settings: Settings
+    internal val settings: Settings
         get() = Settings.getInstance()
 
     override fun appFrameCreated(commandLineArgs: List<String?>) {
@@ -35,8 +38,9 @@ internal object PluginManager : AppLifecycleListener {
     }
 
     internal fun updateThemeByTime() {
-        val targetTheme = if (LocalDateTime.now().isInDarkThemeTime()) settings.darkTheme else settings.lightTheme
+        val targetTheme = if (LocalDateTime.now(CLOCK).isInDarkThemeTime()) settings.darkTheme else settings.lightTheme
 
+        println(targetTheme)
         val theme = themeByNameOrDefault(targetTheme) ?: return
         QuickChangeLookAndFeel.switchLafAndUpdateUI(lafManager, theme, false)
     }

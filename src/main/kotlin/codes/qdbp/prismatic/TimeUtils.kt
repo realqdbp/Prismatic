@@ -1,6 +1,8 @@
 package codes.qdbp.prismatic
 
+import codes.qdbp.prismatic.PluginManager.CLOCK
 import codes.qdbp.prismatic.PluginManager.settings
+import java.time.Clock
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.temporal.ChronoUnit.SECONDS
@@ -8,10 +10,9 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 fun LocalDateTime.isInDarkThemeTime(): Boolean {
-    val darkStart = settings.darkStartAsLocalDateTime()
-    val darkEnd = settings.darkEndAsLocalDateTime().plusSeconds(59)
+    val (darkStart, darkEnd) = settings.darkZone(this)
 
-    return this.isBetweenInclusive(darkStart, darkEnd) || this.isBetweenInclusive(darkStart.minusDays(1), darkEnd.minusDays(1))
+    return this.isBetweenInclusive(darkStart, darkEnd.plusSeconds(59))
 }
 
 private fun LocalDateTime.isBetweenInclusive(start: LocalDateTime, end: LocalDateTime) =
@@ -33,21 +34,19 @@ fun String.toLocalTime(): LocalTime {
 
 fun String.toIntOrZero() = this.toIntOrNull() ?: 0
 
-fun secondsUntilThemeChange(): Duration {
-    val darkStart = settings.darkStartAsLocalDateTime()
-    val darkEnd = settings.darkEndAsLocalDateTime()
-
-    // Because the DarkTheme times are inclusive, the theme switch needs to take that into account
-    // When calculating the time for the next theme switch, we need to take the inclusiveness into account.
-    // If we are coming into the darkTheme zone, we need to have inclusiveness
-    // If we are currently in the darkTheme zone, and the next switch happens to be to lightTheme, we don't have inclusiveness
-    // Therefore, the switch happens either exactly at the time, or with one minute of delay
-    val now = LocalDateTime.now()
+fun secondsUntilThemeChange(clock: Clock = CLOCK): Duration {
+    val now = LocalDateTime.now(clock).truncatedTo(SECONDS)
+    val (darkStart, darkEnd) = settings.darkZone(now)
 
     val untilStart = SECONDS.between(now, darkStart) // inclusive
     val untilEnd = SECONDS.between(now, darkEnd.plusMinutes(1)) // full min inclusive
 
-    return if (untilStart <= 0 && untilEnd <= 0) SECONDS.between(now, darkStart.plusDays(1)).seconds
-    else if (untilStart <= 0) untilEnd.seconds
-    else untilStart.seconds
+    println("Current Time: ${now} | Start: $darkStart | End: $darkEnd")
+    println("UNTIL START: $untilStart | UNTIL END: $untilEnd")
+    return when(now.isInDarkThemeTime()) {
+        true if untilEnd <= 0 -> SECONDS.between(now, darkEnd.plusMinutes(1).plusDays(1))
+        true -> untilEnd
+        false if untilStart <= 0 -> SECONDS.between(now, darkStart.plusDays(1))
+        false -> untilStart
+    }.seconds
 }

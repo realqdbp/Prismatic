@@ -6,7 +6,6 @@ import codes.qdbp.prismatic.asTimeString
 import codes.qdbp.prismatic.toLocalTime
 import com.intellij.openapi.components.*
 import com.intellij.util.xmlb.annotations.Property
-import java.time.LocalDate
 import java.time.LocalDateTime
 
 
@@ -41,13 +40,29 @@ internal class Settings : SerializablePersistentStateComponent<SettingsState>(Se
             updateState { it.copy(darkTheme = value) }
         }
 
-    fun darkStartAsLocalDateTime(): LocalDateTime = LocalDateTime.of(LocalDate.now(), timeForDarkThemeStart.toLocalTime())
-
-    fun darkEndAsLocalDateTime(): LocalDateTime {
+    fun darkZone(now: LocalDateTime): Pair<LocalDateTime, LocalDateTime> {
+        val darkStart = timeForDarkThemeStart.toLocalTime()
         val darkEnd = timeForDarkThemeEnd.toLocalTime()
-        return if (darkEnd.isBefore(timeForDarkThemeStart.toLocalTime())) {
-            LocalDateTime.of(LocalDate.now().plusDays(1), darkEnd)
-        } else LocalDateTime.of(LocalDate.now(), darkEnd)
+        val crossesMidnight = darkEnd.isBefore(darkStart)
+        val nowTime = now.toLocalTime()
+        val nowDate = now.toLocalDate()
+
+        return when (crossesMidnight) {
+            false -> Pair(
+                LocalDateTime.of(nowDate, darkStart),
+                LocalDateTime.of(nowDate, darkEnd)
+            )
+
+            true if nowTime.isBefore(darkStart) -> Pair(
+                LocalDateTime.of(nowDate.minusDays(1), darkStart),
+                LocalDateTime.of(nowDate, darkEnd)
+            )
+
+            else -> Pair(
+                LocalDateTime.of(nowDate, darkStart),
+                LocalDateTime.of(nowDate.plusDays(1), darkEnd)
+            )
+        }
     }
 }
 

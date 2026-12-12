@@ -2,13 +2,8 @@
 
 ## [Unreleased]
 
-### Added
-
-### Changed
-
-### Removed
-
 ### Fixed
+- Time Calculations. Turns out that working and testing with time-things is kinda complicated.
 
 ## [1.0.3] - 2026-12-11
 

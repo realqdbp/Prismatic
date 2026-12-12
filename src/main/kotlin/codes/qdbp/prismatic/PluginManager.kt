@@ -40,7 +40,6 @@ internal object PluginManager : AppLifecycleListener {
     internal fun updateThemeByTime() {
         val targetTheme = if (LocalDateTime.now(CLOCK).isInDarkThemeTime()) settings.darkTheme else settings.lightTheme
 
-        println(targetTheme)
         val theme = themeByNameOrDefault(targetTheme) ?: return
         QuickChangeLookAndFeel.switchLafAndUpdateUI(lafManager, theme, false)
     }
